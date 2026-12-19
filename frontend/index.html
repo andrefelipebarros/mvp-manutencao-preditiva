@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manutenção Preditiva</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Manutenção Preditiva</h1>
+    <p>Informe as leituras da fresadora para saber se há risco de falha.</p>
+
+    <form id="form">
+      <label>Qualidade do produto
+        <select name="type">
+          <option value="L">Baixa (L)</option>
+          <option value="M">Média (M)</option>
+          <option value="H">Alta (H)</option>
+        </select>
+      </label>
+      <label>Temperatura do ar (K)
+        <input name="air_temperature" type="number" step="0.1" min="290" max="310" required>
+      </label>
+      <label>Temperatura do processo (K)
+        <input name="process_temperature" type="number" step="0.1" min="300" max="320" required>
+      </label>
+      <label>Rotação (rpm)
+        <input name="rotational_speed" type="number" step="1" min="1000" max="3000" required>
+      </label>
+      <label>Torque (Nm)
+        <input name="torque" type="number" step="0.1" min="0" max="80" required>
+      </label>
+      <label>Desgaste da ferramenta (min)
+        <input name="tool_wear" type="number" step="1" min="0" max="260" required>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Analisar</button>
+        <button type="button" class="secondary" data-example="normal">Exemplo normal</button>
+        <button type="button" class="secondary" data-example="failure">Exemplo de falha</button>
+      </div>
+    </form>
+
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
